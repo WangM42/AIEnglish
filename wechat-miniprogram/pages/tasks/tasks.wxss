@@ -1,0 +1,33 @@
+.task-card {
+  border: 2rpx solid #FFE0B2;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+  background: #FFFBF2;
+}
+.task-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+.task-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #BF360C;
+  flex: 1;
+}
+.task-meta {
+  margin-top: 8rpx;
+  color: #8A6F55;
+  font-size: 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.task-req {
+  margin-top: 10rpx;
+  color: #5D4037;
+  font-size: 26rpx;
+  line-height: 1.5;
+}

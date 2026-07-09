@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="panel hero">
+    <view class="hello">
+      <text class="hi">你好，</text>
+      <text class="name">{{me.full_name || me.username || '家长'}} 👋</text>
+    </view>
+    <view class="hello-sub">在这里可以管理孩子、布置学习任务、查看学习报告。</view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-title">孩子概览</view>
+    <view wx:if="{{!children.length}}" class="empty-hint">还没有添加孩子，前往「孩子」页添加。</view>
+    <view class="child-card" wx:for="{{children}}" wx:key="id" bindtap="goChild" data-id="{{item.id}}">
+      <view class="child-header">
+        <text class="child-name">{{item.full_name || item.username}}</text>
+        <text class="badge {{item.is_active ? 'badge-active' : 'badge-disabled'}}">
+          {{item.is_active ? '启用' : '禁用'}}
+        </text>
+      </view>
+      <view class="child-meta">
+        <text>账号：{{item.username}}</text>
+        <text>水平：{{item.learning.english_level || '-'}}</text>
+        <text>难度档：{{item.learning.difficulty_tier || '-'}}</text>
+      </view>
+      <view class="child-limits" wx:if="{{item.learning.max_daily_minutes || item.learning.max_weekly_minutes}}">
+        <text wx:if="{{item.learning.max_daily_minutes}}">每日 {{item.learning.max_daily_minutes}} 分钟</text>
+        <text wx:if="{{item.learning.max_weekly_minutes}}">每周 {{item.learning.max_weekly_minutes}} 分钟</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-title">最近任务</view>
+    <view wx:if="{{!recentTasks.length}}" class="empty-hint">暂无任务，去「任务」页发布一个吧～</view>
+    <view class="task-item" wx:for="{{recentTasks}}" wx:key="id" bindtap="goTask" data-id="{{item.id}}">
+      <view class="task-row">
+        <text class="task-title">{{item.title}}</text>
+        <text class="badge badge-{{item.status}}">{{statusText[item.status]}}</text>
+      </view>
+      <view class="task-row task-meta">
+        <text>孩子：{{item.child_name}}</text>
+        <text wx:if="{{item.deadline_display}}">截止：{{item.deadline_display}}</text>
+        <text class="badge badge-overdue" wx:if="{{item.is_overdue}}">已逾期</text>
+      </view>
+    </view>
+  </view>
+</view>

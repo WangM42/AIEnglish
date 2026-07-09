@@ -1,0 +1,32 @@
+.child-card {
+  border: 2rpx solid #FFE0B2;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+  background: #FFFBF2;
+}
+.child-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.child-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #BF360C;
+  margin-right: 12rpx;
+}
+.child-index {
+  color: #B89576;
+}
+.child-meta {
+  margin-top: 8rpx;
+  color: #8A6F55;
+  font-size: 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.controls .btn-small {
+  flex: 1 1 30%;
+}

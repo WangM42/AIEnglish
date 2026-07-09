@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="panel">
+    <view class="row">
+      <text class="label">按状态筛选</text>
+      <picker mode="selector" range="{{statusLabels}}" value="{{statusIndex}}" bindchange="onStatusChange">
+        <view class="picker-box">{{statusLabels[statusIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view wx:if="{{!items.length}}" class="empty-hint">暂无兑换记录。</view>
+    <view class="card" wx:for="{{items}}" wx:key="id">
+      <view class="head">
+        <text class="title">{{item.reward_title}}</text>
+        <text class="badge badge-{{item.status}}">{{statusMap[item.status]}}</text>
+      </view>
+      <view class="meta">
+        <text>孩子：{{item.child_name || item.child_user_id}}</text>
+        <text>{{item.cost_points}} 积分</text>
+        <text>{{item.created_display}}</text>
+      </view>
+      <view class="controls" wx:if="{{item.status === 'pending'}}">
+        <button class="btn btn-small" bindtap="deliver" data-id="{{item.id}}">✅ 已发放</button>
+        <button class="btn btn-small btn-danger" bindtap="reject" data-id="{{item.id}}">拒绝退积分</button>
+      </view>
+    </view>
+  </view>
+</view>

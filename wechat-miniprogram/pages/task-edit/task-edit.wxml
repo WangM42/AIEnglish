@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="panel">
+    <view class="panel-title">{{isEdit ? '修改任务' : '发布新任务'}}</view>
+
+    <view class="row">
+      <text class="label">选择孩子</text>
+      <picker mode="selector" range="{{childNames}}" value="{{childIndex}}" bindchange="onChildChange">
+        <view class="picker-box">
+          {{childNames.length ? childNames[childIndex] : '请先在孩子页面添加孩子'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="row">
+      <text class="label">任务名称</text>
+      <input class="input" placeholder="例如：练习厨房场景对话" value="{{form.title}}" bindinput="onFormInput" data-field="title" />
+    </view>
+
+    <view class="row">
+      <text class="label">任务要求</text>
+      <textarea class="textarea" placeholder="详细描述任务要求…" value="{{form.requirements}}" bindinput="onFormInput" data-field="requirements" />
+    </view>
+
+    <view class="row">
+      <text class="label">难度</text>
+      <picker mode="selector" range="{{diffLabels}}" value="{{diffIndex}}" bindchange="onDiffChange">
+        <view class="picker-box">{{diffLabels[diffIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="row">
+      <text class="label">截止日期</text>
+      <picker mode="date" value="{{deadlineDate}}" bindchange="onDeadlineDate">
+        <view class="picker-box">{{deadlineDate || '选择日期'}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">截止时间</text>
+      <picker mode="time" value="{{deadlineTime}}" bindchange="onDeadlineTime">
+        <view class="picker-box">{{deadlineTime || '选择时间'}}</view>
+      </picker>
+    </view>
+    <view class="tips">留空「截止日期」表示不设截止时间。</view>
+
+    <view class="row">
+      <text class="label">提前提醒</text>
+      <picker mode="selector" range="{{remindLabels}}" value="{{remindIndex}}" bindchange="onRemindChange">
+        <view class="picker-box">{{remindLabels[remindIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="row" wx:if="{{isEdit}}">
+      <text class="label">状态</text>
+      <picker mode="selector" range="{{statusLabels}}" value="{{statusIndex}}" bindchange="onStatusChange">
+        <view class="picker-box">{{statusLabels[statusIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="controls">
+      <button class="btn" bindtap="submit">{{isEdit ? '保存修改' : '发布任务'}}</button>
+      <button class="btn btn-muted" bindtap="back">取消</button>
+    </view>
+    <view class="controls" wx:if="{{isEdit}}">
+      <button class="btn btn-danger" bindtap="removeTask">删除任务</button>
+    </view>
+  </view>
+</view>

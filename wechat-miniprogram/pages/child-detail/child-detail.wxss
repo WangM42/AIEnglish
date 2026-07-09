@@ -1,0 +1,48 @@
+.trend-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 8rpx 0;
+  border-bottom: 2rpx dashed #FFE0B2;
+  font-size: 22rpx;
+  color: #6D4C41;
+}
+.trend-row:last-child {
+  border-bottom: none;
+}
+.trend-date {
+  flex: 0 0 140rpx;
+  color: #8A6F55;
+}
+.trend-bar-wrap {
+  flex: 1;
+  background: #FFF0DA;
+  border-radius: 8rpx;
+  height: 16rpx;
+  overflow: hidden;
+}
+.trend-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #FFB26B, #FF6F3C);
+}
+.trend-value {
+  flex: 0 0 auto;
+  min-width: 220rpx;
+  text-align: right;
+}
+.tx-row {
+  display: flex;
+  gap: 16rpx;
+  padding: 8rpx 0;
+  border-bottom: 2rpx dashed #FFE0B2;
+  font-size: 24rpx;
+  color: #6D4C41;
+}
+.tx-row:last-child { border-bottom: none; }
+.tx-delta {
+  flex: 0 0 100rpx;
+  font-weight: 700;
+}
+.tx-plus { color: #2E7D32; }
+.tx-minus { color: #C62828; }
+.tx-note { color: #5D4037; }

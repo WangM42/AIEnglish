@@ -1,0 +1,181 @@
+<view class="container" wx:if="{{child}}">
+  <view class="panel">
+    <view class="panel-title">{{child.full_name || child.username}}</view>
+    <view class="panel-sub">
+      账号：{{child.username}} · {{child.is_active ? '已启用' : '已禁用'}}
+    </view>
+
+    <view class="row">
+      <text class="label">英语水平</text>
+      <picker mode="selector" range="{{levelLabels}}" value="{{levelIndex}}" bindchange="onLevelChange">
+        <view class="picker-box">{{levelLabels[levelIndex]}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">难度档位</text>
+      <picker mode="selector" range="{{tierLabels}}" value="{{tierIndex}}" bindchange="onTierChange">
+        <view class="picker-box">{{tierLabels[tierIndex]}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">每日最大学习（分钟，留空=不限制）</text>
+      <input class="input" type="number" placeholder="例如 30" value="{{dailyInput}}" bindinput="onDailyInput" />
+    </view>
+    <view class="row">
+      <text class="label">每周最大学习（分钟，留空=不限制）</text>
+      <input class="input" type="number" placeholder="例如 180" value="{{weeklyInput}}" bindinput="onWeeklyInput" />
+    </view>
+    <view class="controls">
+      <button class="btn" bindtap="saveLearning">保存设置</button>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="page-header">
+      <text class="title">学习数据</text>
+      <picker mode="selector" range="{{daysLabels}}" value="{{daysIndex}}" bindchange="onDaysChange">
+        <view class="btn btn-small btn-ghost">近 {{daysOptions[daysIndex]}} 天</view>
+      </picker>
+    </view>
+
+    <view wx:if="{{!summary}}" class="empty-hint">加载中…</view>
+    <block wx:else>
+      <view class="summary-grid">
+        <view class="summary-card">
+          <text class="summary-value">{{summary.total_duration_display}}</text>
+          <text class="summary-label">学习时长</text>
+        </view>
+        <view class="summary-card">
+          <text class="summary-value">{{summary.total_sessions}}</text>
+          <text class="summary-label">对话次数</text>
+        </view>
+        <view class="summary-card">
+          <text class="summary-value">{{summary.completed_sessions}}</text>
+          <text class="summary-label">完成会话</text>
+        </view>
+        <view class="summary-card">
+          <text class="summary-value">{{summary.total_dialogue_turns}}</text>
+          <text class="summary-label">对话轮次</text>
+        </view>
+        <view class="summary-card">
+          <text class="summary-value">{{summary.avg_pronunciation_score === null ? '-' : summary.avg_pronunciation_score}}</text>
+          <text class="summary-label">平均发音分</text>
+        </view>
+        <view class="summary-card">
+          <text class="summary-value">{{summary.total_pronunciation_attempts}}</text>
+          <text class="summary-label">纠音次数</text>
+        </view>
+      </view>
+
+      <view class="row" wx:if="{{errorWords.length}}" style="margin-top:20rpx">
+        <text class="label">高频错误词</text>
+        <view>
+          <text class="tag" wx:for="{{errorWords}}" wx:key="word" wx:for-item="w">
+            {{w.word}} ({{w.count}}次)
+          </text>
+        </view>
+      </view>
+
+      <view class="row" wx:if="{{emotionList.length}}">
+        <text class="label">情绪分布</text>
+        <view>
+          <text class="tag" wx:for="{{emotionList}}" wx:key="key" wx:for-item="emo">
+            {{emo.label}} ({{emo.count}}次)
+          </text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="panel">
+    <view class="page-header">
+      <text class="title">学习报告</text>
+      <picker mode="selector" range="{{periodLabels}}" value="{{periodIndex}}" bindchange="onPeriodChange">
+        <view class="btn btn-small btn-ghost">{{periodLabels[periodIndex]}}</view>
+      </picker>
+    </view>
+
+    <view wx:if="{{!report}}" class="empty-hint">加载中…</view>
+    <block wx:else>
+      <view class="panel-sub">{{report.label}}</view>
+      <view class="summary-grid">
+        <view class="summary-card">
+          <text class="summary-value">{{report.summary.total_duration_display}}</text>
+          <text class="summary-label">学习时长</text>
+        </view>
+        <view class="summary-card">
+          <text class="summary-value">{{report.summary.total_sessions}}</text>
+          <text class="summary-label">对话次数</text>
+        </view>
+        <view class="summary-card">
+          <text class="summary-value">{{report.summary.avg_pronunciation_score === null ? '-' : report.summary.avg_pronunciation_score}}</text>
+          <text class="summary-label">发音分</text>
+        </view>
+      </view>
+
+      <view wx:if="{{report.progress}}" style="margin-top:16rpx">
+        <text class="label">进步情况</text>
+        <view class="tips">
+          发音趋势：{{progressTrendText}}
+          <text wx:if="{{report.progress.score_change}}">
+            ({{report.progress.score_change > 0 ? '+' : ''}}{{report.progress.score_change}} 分)
+          </text>
+        </view>
+        <view class="tips">
+          时长变化：{{report.progress.duration_change_pct > 0 ? '+' : ''}}{{report.progress.duration_change_pct}}%
+        </view>
+      </view>
+
+      <view wx:if="{{report.weaknesses.length}}" style="margin-top:12rpx">
+        <text class="label">薄弱点</text>
+        <view>
+          <text class="tag" wx:for="{{report.weaknesses}}" wx:key="*this" wx:for-item="w">{{w}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{report.suggestions.length}}" style="margin-top:12rpx">
+        <text class="label">改进建议</text>
+        <view class="tips" wx:for="{{report.suggestions}}" wx:key="*this" wx:for-item="s">· {{s}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="panel">
+    <view class="panel-title">💎 积分</view>
+    <view class="summary-grid">
+      <view class="summary-card">
+        <text class="summary-value">{{pointsBalance}}</text>
+        <text class="summary-label">当前积分</text>
+      </view>
+    </view>
+    <view wx:if="{{pointsTransactions.length}}" style="margin-top:16rpx">
+      <text class="panel-sub">最近积分流水</text>
+      <view class="tx-row" wx:for="{{pointsTransactions}}" wx:key="id" wx:for-item="t">
+        <text class="tx-delta {{t.delta > 0 ? 'tx-plus' : 'tx-minus'}}">
+          {{t.delta > 0 ? '+' : ''}}{{t.delta}}
+        </text>
+        <text class="tx-note">{{t.note}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-title">趋势（近 {{daysOptions[daysIndex]}} 天）</view>
+    <view wx:if="{{!trend}}" class="empty-hint">加载中…</view>
+    <block wx:else>
+      <view class="trend-row" wx:for="{{trendRows}}" wx:key="date" wx:for-item="row">
+        <text class="trend-date">{{row.date}}</text>
+        <view class="trend-bar-wrap">
+          <view class="trend-bar" style="width: {{row.durationPct}}%"></view>
+        </view>
+        <text class="trend-value">
+          {{row.duration}}m · {{row.turns}}轮 · {{row.score === null ? '-' : row.score + '分'}}
+        </text>
+      </view>
+    </block>
+  </view>
+</view>
+
+<view class="container" wx:else>
+  <view class="empty-hint">加载中…</view>
+</view>

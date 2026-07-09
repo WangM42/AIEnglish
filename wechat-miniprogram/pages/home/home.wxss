@@ -1,0 +1,90 @@
+.hero {
+  background: linear-gradient(135deg, #FFB26B, #FF6F3C);
+  color: #fff;
+}
+
+.hero .panel-title,
+.hero .panel-sub {
+  color: #fff;
+}
+
+.hello {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.hello .name {
+  font-size: 42rpx;
+  margin-left: 8rpx;
+}
+
+.hello-sub {
+  margin-top: 12rpx;
+  opacity: 0.92;
+}
+
+.child-card {
+  border: 2rpx solid #FFE0B2;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+  background: #FFFBF2;
+}
+
+.child-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.child-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #BF360C;
+}
+
+.child-meta {
+  margin-top: 8rpx;
+  color: #8A6F55;
+  font-size: 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.child-limits {
+  margin-top: 8rpx;
+  color: #6D4C41;
+  font-size: 22rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.task-item {
+  padding: 16rpx 0;
+  border-bottom: 2rpx dashed #FFE0B2;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.task-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #4E342E;
+}
+
+.task-meta {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8A6F55;
+  flex-wrap: wrap;
+}

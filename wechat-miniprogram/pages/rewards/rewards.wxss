@@ -1,0 +1,72 @@
+.reward-card {
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx;
+  border: 2rpx solid #FFE0B2;
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+  background: #FFFBF2;
+}
+.reward-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  background: #FFF3DC;
+}
+.reward-img-ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80rpx;
+  color: #FF8A65;
+}
+.reward-body { flex: 1; }
+.reward-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.reward-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #BF360C;
+  margin-right: 12rpx;
+}
+.reward-desc {
+  margin-top: 8rpx;
+  color: #5D4037;
+  font-size: 24rpx;
+}
+.reward-meta {
+  margin-top: 8rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  color: #8D6E63;
+  font-size: 24rpx;
+}
+
+.redemption-card {
+  border: 2rpx solid #FFE0B2;
+  border-radius: 20rpx;
+  padding: 18rpx;
+  background: #FFFBF2;
+  margin-bottom: 14rpx;
+}
+.redemption-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.redemption-title {
+  font-weight: 700;
+  color: #4E342E;
+}
+.redemption-meta {
+  color: #8D6E63;
+  font-size: 24rpx;
+  margin-top: 8rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}

@@ -1,0 +1,24 @@
+.card {
+  border: 2rpx solid #FFE0B2;
+  border-radius: 20rpx;
+  padding: 18rpx;
+  margin-bottom: 14rpx;
+  background: #FFFBF2;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.title {
+  font-weight: 700;
+  color: #4E342E;
+}
+.meta {
+  margin-top: 8rpx;
+  color: #8D6E63;
+  font-size: 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}

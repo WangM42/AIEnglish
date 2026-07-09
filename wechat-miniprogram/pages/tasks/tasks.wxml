@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="panel">
+    <view class="page-header">
+      <text class="title">任务列表</text>
+      <button class="btn btn-small" bindtap="goCreate">+ 发布任务</button>
+    </view>
+
+    <view class="row">
+      <text class="label">按孩子筛选</text>
+      <picker mode="selector" range="{{childNames}}" value="{{childFilterIndex}}" bindchange="onChildFilter">
+        <view class="picker-box">{{childNames[childFilterIndex]}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">按状态筛选</text>
+      <picker mode="selector" range="{{statusLabels}}" value="{{statusFilterIndex}}" bindchange="onStatusFilter">
+        <view class="picker-box">{{statusLabels[statusFilterIndex]}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view wx:if="{{!filteredTasks.length}}" class="empty-hint">暂无符合条件的任务。</view>
+    <view class="task-card" wx:for="{{filteredTasks}}" wx:key="id" bindtap="goEdit" data-id="{{item.id}}">
+      <view class="task-head">
+        <text class="task-title">{{item.title}}</text>
+        <text class="badge badge-{{item.status}}">{{statusTextMap[item.status]}}</text>
+        <text wx:if="{{item.is_overdue}}" class="badge badge-overdue">已逾期</text>
+      </view>
+      <view class="task-meta">
+        <text>孩子：{{item.child_name}}</text>
+        <text>难度：{{diffMap[item.difficulty]}}</text>
+      </view>
+      <view class="task-meta" wx:if="{{item.deadline_display || item.created_display}}">
+        <text wx:if="{{item.deadline_display}}">截止：{{item.deadline_display}}</text>
+        <text>创建：{{item.created_display}}</text>
+      </view>
+      <view class="task-req" wx:if="{{item.requirements}}">{{item.requirements}}</view>
+    </view>
+  </view>
+</view>

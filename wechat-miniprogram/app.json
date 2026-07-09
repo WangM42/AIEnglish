@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/children/children",
+    "pages/child-detail/child-detail",
+    "pages/tasks/tasks",
+    "pages/task-edit/task-edit",
+    "pages/rewards/rewards",
+    "pages/reward-edit/reward-edit",
+    "pages/redemptions/redemptions",
+    "pages/profile/profile",
+    "pages/change-password/change-password"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF8A65",
+    "navigationBarTitleText": "AI儿童英语·家长端",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF8EC"
+  },
+  "tabBar": {
+    "color": "#9C6F53",
+    "selectedColor": "#FF6F3C",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/children/children", "text": "孩子" },
+      { "pagePath": "pages/tasks/tasks", "text": "任务" },
+      { "pagePath": "pages/rewards/rewards", "text": "奖励" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

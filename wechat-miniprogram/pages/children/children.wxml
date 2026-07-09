@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="panel">
+    <view class="panel-title">添加孩子</view>
+    <view class="row">
+      <text class="label">儿童账号用户名</text>
+      <input class="input" placeholder="例如 kid001" value="{{form.username}}" bindinput="onInput" data-field="username" />
+    </view>
+    <view class="row">
+      <text class="label">儿童姓名（可选）</text>
+      <input class="input" placeholder="真实姓名/昵称" value="{{form.full_name}}" bindinput="onInput" data-field="full_name" />
+    </view>
+    <view class="controls">
+      <button class="btn" bindtap="submitAdd">添加孩子</button>
+      <button class="btn btn-muted" bindtap="resetForm">重置</button>
+    </view>
+    <view class="tips">添加后系统会为孩子生成初始账号，初始密码由后端设定，请联系管理员或通过「重置密码」流程修改。</view>
+  </view>
+
+  <view class="panel">
+    <view class="page-header">
+      <text class="title">我的孩子（{{children.length}}）</text>
+      <button class="btn btn-ghost btn-small" bindtap="refresh">刷新</button>
+    </view>
+    <view wx:if="{{!children.length}}" class="empty-hint">还没有添加孩子。</view>
+    <view class="child-card" wx:for="{{children}}" wx:key="id">
+      <view class="child-header">
+        <view>
+          <text class="child-name">{{item.full_name || item.username}}</text>
+          <text class="badge {{item.is_active ? 'badge-active' : 'badge-disabled'}}">
+            {{item.is_active ? '启用' : '禁用'}}
+          </text>
+        </view>
+        <text class="child-index">#{{index + 1}}</text>
+      </view>
+      <view class="child-meta">
+        <text>账号：{{item.username}}</text>
+        <text>水平：{{item.learning.english_level || '-'}}</text>
+        <text>难度档：{{item.learning.difficulty_tier || '-'}}</text>
+      </view>
+      <view class="controls">
+        <button class="btn btn-small" bindtap="openDetail" data-id="{{item.id}}">详情 / 修改</button>
+        <button class="btn btn-small btn-ghost" bindtap="toggleActive" data-id="{{item.id}}" data-active="{{item.is_active}}">
+          {{item.is_active ? '禁用' : '启用'}}
+        </button>
+        <button class="btn btn-small btn-danger" bindtap="removeChild" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

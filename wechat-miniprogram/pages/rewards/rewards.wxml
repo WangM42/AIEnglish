@@ -1,0 +1,57 @@
+<view class="container">
+  <view class="panel">
+    <view class="page-header">
+      <text class="title">奖励商店（{{rewards.length}}）</text>
+      <button class="btn btn-small" bindtap="goCreate">+ 新增</button>
+    </view>
+    <view class="panel-sub">
+      完成任务自动发积分：简单 +10 · 中等 +20 · 困难 +30。
+    </view>
+
+    <view wx:if="{{!rewards.length}}" class="empty-hint">还没有上架的奖励。</view>
+
+    <view class="reward-card" wx:for="{{rewards}}" wx:key="id" bindtap="goEdit" data-id="{{item.id}}">
+      <image wx:if="{{item.image_url}}" class="reward-img" src="{{item.image_url}}" mode="aspectFill" />
+      <view wx:else class="reward-img reward-img-ph">🎁</view>
+      <view class="reward-body">
+        <view class="reward-title-row">
+          <text class="reward-title">{{item.title}}</text>
+          <text class="badge {{item.is_active ? 'badge-active' : 'badge-disabled'}}">
+            {{item.is_active ? '上架' : '下架'}}
+          </text>
+        </view>
+        <view class="reward-desc" wx:if="{{item.description}}">{{item.description}}</view>
+        <view class="reward-meta">
+          <text>💎 {{item.cost_points}}</text>
+          <text>📦 {{item.stock < 0 ? '不限' : item.stock}}</text>
+          <text>👶 {{item.child_name || '全部孩子'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="page-header">
+      <text class="title">兑换申请（{{filteredRedemptions.length}}）</text>
+      <button class="btn btn-small btn-ghost" bindtap="goRedemptions">全部</button>
+    </view>
+
+    <view wx:if="{{!filteredRedemptions.length}}" class="empty-hint">没有待处理的兑换。</view>
+
+    <view class="redemption-card" wx:for="{{filteredRedemptions}}" wx:key="id">
+      <view class="redemption-head">
+        <text class="redemption-title">{{item.reward_title}}</text>
+        <text class="badge badge-{{item.status}}">{{statusMap[item.status]}}</text>
+      </view>
+      <view class="redemption-meta">
+        <text>孩子：{{item.child_name || item.child_user_id}}</text>
+        <text>消耗：{{item.cost_points}} 积分</text>
+        <text>{{item.created_display}}</text>
+      </view>
+      <view class="controls" wx:if="{{item.status === 'pending'}}">
+        <button class="btn btn-small" bindtap="deliver" data-id="{{item.id}}">✅ 已发放</button>
+        <button class="btn btn-small btn-danger" bindtap="reject" data-id="{{item.id}}">拒绝退积分</button>
+      </view>
+    </view>
+  </view>
+</view>

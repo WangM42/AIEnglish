@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="panel">
+    <view class="panel-title">{{isEdit ? '修改奖励' : '上架新奖励'}}</view>
+
+    <view class="row">
+      <text class="label">奖励名称</text>
+      <input class="input" placeholder="例如：小熊贴纸" value="{{form.title}}" bindinput="onInput" data-field="title" />
+    </view>
+    <view class="row">
+      <text class="label">描述</text>
+      <textarea class="textarea" placeholder="简短说明…" value="{{form.description}}" bindinput="onInput" data-field="description" />
+    </view>
+    <view class="row">
+      <text class="label">所需积分</text>
+      <input class="input" type="number" value="{{form.cost_points}}" bindinput="onIntInput" data-field="cost_points" />
+    </view>
+    <view class="row">
+      <text class="label">库存（填 -1 表示不限）</text>
+      <input class="input" type="number" value="{{form.stock}}" bindinput="onIntInput" data-field="stock" />
+    </view>
+    <view class="row">
+      <text class="label">可兑换的孩子</text>
+      <picker mode="selector" range="{{childNames}}" value="{{childIndex}}" bindchange="onChildChange">
+        <view class="picker-box">{{childNames[childIndex]}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">物品图片</text>
+      <view class="image-row">
+        <image wx:if="{{form.image_url}}" class="preview" src="{{form.image_url}}" mode="aspectFill" />
+        <button class="btn btn-small btn-ghost" bindtap="chooseImage">{{form.image_url ? '更换图片' : '上传图片'}}</button>
+        <button class="btn btn-small btn-muted" bindtap="clearImage" wx:if="{{form.image_url}}">清除</button>
+      </view>
+    </view>
+    <view class="row">
+      <view class="tips remember-row" bindtap="toggleActive">
+        <checkbox checked="{{form.is_active}}" color="#FF6F3C" disabled />
+        <text> 立即上架</text>
+      </view>
+    </view>
+
+    <view class="controls">
+      <button class="btn" bindtap="submit">{{isEdit ? '保存修改' : '上架'}}</button>
+      <button class="btn btn-muted" bindtap="back">取消</button>
+    </view>
+    <view class="controls" wx:if="{{isEdit}}">
+      <button class="btn btn-danger" bindtap="removeReward">删除</button>
+    </view>
+  </view>
+</view>
